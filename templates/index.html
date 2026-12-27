@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinguaAI - Language Translator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <header>
+        <div class="logo">🌐 LinguaAI</div>
+        <p>Break language barriers with AI-powered translation.</p>
+    </header>
+
+    <main class="translator">
+        <h1>Language Translator</h1>
+        <p class="subtitle">Translate your words instantly with AI.</p>
+
+        <form method="POST">
+            <div class="language-select">
+                <div>
+                    <label>Translate from</label>
+                    <select name="source">
+                    {% for lang in ['English','French','German','Spanish','Hindi'] %}
+                        <option value="{{ lang }}" {% if source == lang %}selected{% endif %}>{{ lang }}</option>
+                    {% endfor %}
+                    </select>
+                </div>
+                <span class="arrow">→</span>
+                <div>
+                    <label>Translate to</label>
+                    <select name="target">
+                    {% for lang in ['English','French','German','Spanish','Hindi'] %}
+                        <option value="{{ lang }}" {% if target == lang %}selected{% endif %}>{{ lang }}</option>
+                    {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="text-panels">
+                <div class="panel">
+                    <label>Your text</label>
+                    <textarea name="text" placeholder="Enter text to translate..." required>{{ text }}</textarea>
+                </div>
+                <div class="panel">
+                    <label>Translation</label>
+                    <div class="output" id="translation">
+                    {% if translated_text %}
+                        {{ translated_text }}
+                    {% else %}
+                        <span class="placeholder">Your translation will appear here...</span>
+                    {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            {% if error %}
+            <div class="error">{{ error }}</div>
+            {% endif %}
+
+            <button type="submit">✨ Translate Now</button>
+        </form>
+
+        {% if translated_text %}
+        <button type="button" class="copy-btn" onclick="navigator.clipboard.writeText(document.getElementById('translation').innerText).then(() => alert('Copied!'))">📋 Copy Translation</button>
+        {% endif %}
+    </main>
+    <footer>Powered by Python, Flask & Hugging Face AI</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,140 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #eef2ff, #f8faff);
+    min-height: 100vh;
+    color: #1e293b;
+}
+
+.container {
+    width: 90%;
+    max-width: 1050px;
+    margin: auto;
+    padding: 35px 0;
+}
+
+header { text-align: center; margin-bottom: 35px; }
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+    color: #5145cd;
+    margin-bottom: 8px;
+}
+
+header p, .subtitle { color: #64748b; }
+
+.translator {
+    background: white;
+    padding: 38px;
+    border-radius: 20px;
+    box-shadow: 0 12px 45px rgba(45,55,100,.09);
+}
+
+h1 { text-align: center; font-size: 30px; margin-bottom: 10px; }
+
+.subtitle { text-align: center; margin-bottom: 30px; }
+
+.language-select {
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.language-select div { flex: 1; }
+
+label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+select, textarea {
+    width: 100%;
+    border: 1px solid #dce2ef;
+    border-radius: 10px;
+    padding: 13px;
+    font-size: 15px;
+    background: #fbfcff;
+}
+
+select:focus, textarea:focus { border-color: #6456dc; }
+
+.arrow { font-size: 25px; color: #6456dc; padding-bottom: 10px; }
+
+.text-panels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.panel {
+    background: #fbfcff;
+    border: 1px solid #e1e6f0;
+    border-radius: 12px;
+    padding: 18px;
+}
+
+textarea {
+    height: 190px;
+    resize: vertical;
+    border: none;
+    line-height: 1.6;
+}
+
+.output {
+    min-height: 190px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    font-size: 16px;
+}
+
+.placeholder { color: #a0a8b8; }
+
+button {
+    display: block;
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    background: #594bd2;
+    color: white;
+    padding: 15px;
+    margin-top: 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover { background: #4436b8; }
+
+.copy-btn {
+    background: #e9e7ff;
+    color: #5145cd;
+    margin-top: 12px;
+}
+
+.error {
+    margin-top: 18px;
+    color: #dc2626;
+    background: #fff1f2;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+footer {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 13px;
+    margin-top: 25px;
+}
+
+@media(max-width: 650px) {
+    .translator { padding: 22px; }
+    .text-panels { grid-template-columns: 1fr; }
+    .language-select { gap: 10px; }
+    h1 { font-size: 24px; }
+}
